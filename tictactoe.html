@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Master</title>
+    <link rel="stylesheet" href="tictactoestyle.css">
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">🎯 Tic-Tac-Toe Master</h1>
+            <div class="nav-links">
+                <button onclick="showPage('welcome')" class="nav-btn">Home</button>
+                <button onclick="showPage('scoreboard')" class="nav-btn">🏆 Scoreboard</button>
+                <button onclick="showPage('rules')" class="nav-btn">📋 Rules</button>
+                <button onclick="showPage('history')" class="nav-btn">📊 History</button>
+                <button onclick="showPage('thanks')" class="nav-btn">Exit</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Welcome Page -->
+    <div id="welcome-page" class="page active">
+        <div class="welcome-container">
+            <div class="welcome-content">
+                <h1 class="welcome-title">🎮 Welcome to Tic-Tac-Toe Master!</h1>
+                <div class="welcome-animation">
+                    <div class="floating-x">❌</div>
+                    <div class="floating-o">⭕</div>
+                </div>
+                <p class="welcome-subtitle">Challenge yourself with the ultimate strategy game!</p>
+                <button onclick="showPage('rules')" class="play-btn">
+                    <span>🚀 Play Now</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rules Page -->
+    <div id="rules-page" class="page">
+        <div class="rules-container">
+            <h2 class="page-title">📋 How to Play Tic-Tac-Toe</h2>
+            <div class="rules-content">
+                <div class="rule-item">
+                    <span class="rule-icon">🎯</span>
+                    <div class="rule-text">
+                        <h3>Objective</h3>
+                        <p>Get three of your marks in a row (horizontally, vertically, or diagonally)</p>
+                    </div>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">🎮</span>
+                    <div class="rule-text">
+                        <h3>Gameplay</h3>
+                        <p>Players take turns placing their marks (X or O) in empty squares</p>
+                    </div>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">🏆</span>
+                    <div class="rule-text">
+                        <h3>Winning</h3>
+                        <p>First player to get 3 marks in a row wins! If all squares are filled with no winner, it's a draw</p>
+                    </div>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">🤖</span>
+                    <div class="rule-text">
+                        <h3>AI Difficulty</h3>
+                        <p>Choose from Easy, Medium, or Hard AI opponents with different strategies</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="showPage('setup')" class="next-btn">
+                <span>Next ➡️</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Setup Page -->
+    <div id="setup-page" class="page">
+        <div class="setup-container">
+            <h2 class="page-title">⚙️ Game Setup</h2>
+            
+            <div class="setup-section">
+                <h3>Choose Your Symbol</h3>
+                <div class="symbol-choice">
+                    <button onclick="selectSymbol('X')" class="symbol-btn" id="symbol-x">
+                        <span class="symbol">❌</span>
+                        <span class="symbol-text">X</span>
+                    </button>
+                    <button onclick="selectSymbol('O')" class="symbol-btn" id="symbol-o">
+                        <span class="symbol">⭕</span>
+                        <span class="symbol-text">O</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <h3>Choose Game Mode</h3>
+                <div class="mode-choice">
+                    <button onclick="selectMode('player')" class="mode-btn" id="mode-player">
+                        <span class="mode-icon">👥</span>
+                        <span class="mode-text">Player vs Player</span>
+                    </button>
+                    <button onclick="selectMode('ai')" class="mode-btn" id="mode-ai">
+                        <span class="mode-icon">🤖</span>
+                        <span class="mode-text">Player vs AI</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setup-section" id="difficulty-section" style="display: none;">
+                <h3>AI Difficulty</h3>
+                <div class="difficulty-choice">
+                    <button onclick="selectDifficulty('easy')" class="difficulty-btn" id="diff-easy">
+                        <span class="diff-icon">😊</span>
+                        <span class="diff-text">Easy</span>
+                    </button>
+                    <button onclick="selectDifficulty('medium')" class="difficulty-btn" id="diff-medium">
+                        <span class="diff-icon">😐</span>
+                        <span class="diff-text">Medium</span>
+                    </button>
+                    <button onclick="selectDifficulty('hard')" class="difficulty-btn" id="diff-hard">
+                        <span class="diff-icon">😤</span>
+                        <span class="diff-text">Hard</span>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="start-btn" id="start-btn" disabled>
+                <span>🎮 Start Game</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Page -->
+    <div id="game-page" class="page">
+        <div class="game-container">
+            <div class="game-header">
+                <h2 class="game-title">🎮 Tic-Tac-Toe Battle</h2>
+                <div class="game-info">
+                    <div class="current-player">
+                        <span>Current Player: </span>
+                        <span id="current-player-display">❌</span>
+                    </div>
+                    <div class="game-mode-display" id="game-mode-display"></div>
+                </div>
+            </div>
+            
+            <div class="game-board-container">
+                <div class="game-board" id="game-board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button onclick="resetGame()" class="control-btn reset-btn">
+                    <span>🔄 Reset Game</span>
+                </button>
+                <button onclick="showPage('setup')" class="control-btn new-game-btn">
+                    <span>🎲 New Game</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scoreboard Page -->
+    <div id="scoreboard-page" class="page">
+        <div class="scoreboard-container">
+            <h2 class="page-title">🏆 Scoreboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="total-games">0</div>
+                    <div class="stat-label">Total Games</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👑</div>
+                    <div class="stat-value" id="wins">0</div>
+                    <div class="stat-label">Wins</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💔</div>
+                    <div class="stat-value" id="losses">0</div>
+                    <div class="stat-label">Losses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🤝</div>
+                    <div class="stat-value" id="draws">0</div>
+                    <div class="stat-label">Draws</div>
+                </div>
+            </div>
+            <div class="recent-games">
+                <h3>Recent Results</h3>
+                <div id="recent-results" class="results-list">
+                    <p class="no-games">No games played yet!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Page -->
+    <div id="history-page" class="page">
+        <div class="history-container">
+            <h2 class="page-title">📊 Match History</h2>
+            <div class="history-filters">
+                <button onclick="filterHistory('all')" class="filter-btn active" data-filter="all">All Games</button>
+                <button onclick="filterHistory('player')" class="filter-btn" data-filter="player">vs Player</button>
+                <button onclick="filterHistory('ai')" class="filter-btn" data-filter="ai">vs AI</button>
+            </div>
+            <div id="history-list" class="history-list">
+                <p class="no-history">No match history available!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanks Page -->
+    <div id="thanks-page" class="page">
+        <div class="thanks-container">
+            <div class="thanks-content">
+                <h1 class="thanks-title">🎉 Thanks for Playing!</h1>
+                <div class="thanks-animation">
+                    <div class="celebration">✨</div>
+                    <div class="celebration">🎊</div>
+                    <div class="celebration">🎈</div>
+                </div>
+                <p class="thanks-subtitle">Hope you enjoyed the ultimate Tic-Tac-Toe experience!</p>
+                <div class="thanks-stats">
+                    <p>You played <span id="final-games">0</span> games</p>
+                    <p>Keep practicing and become a Tic-Tac-Toe master!</p>
+                </div>
+                <button onclick="showPage('welcome')" class="play-again-btn">
+                    <span>🎮 Play Again</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Result Modal -->
+    <div id="game-result-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="result-title"></h2>
+            <div id="result-message"></div>
+            <div class="modal-buttons">
+                <button onclick="closeModal()" class="modal-btn">Close</button>
+                <button onclick="resetGame(); closeModal()" class="modal-btn primary">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="tictactoe.js"></script>
+</body>
+</html>
